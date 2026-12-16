@@ -28,7 +28,7 @@ function Home() {
   const [busca, setBusca] = useState<string>("");
 
   const navigate = useNavigate();
-  const API_BASE_URL = "http://localhost:3333/api";
+  const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
   const getAllCities = useCallback(() => {
     fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/distritos/`)
@@ -85,9 +85,13 @@ function Home() {
     const city = inputRef.current?.value;
     if (!city) return;
 
-    const key = "a23eca6824140447a7bc8a3fb2139eb6";
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${key}&lang=pt_br&units=metric`;
-    const urlForecast = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${key}&lang=pt_br&units=metric`;
+    const key = import.meta.env.VITE_OPENWEATHER_KEY;
+    if (!key) {
+      window.alert("Configure VITE_OPENWEATHER_KEY em frontend/.env e reinicie o Vite.");
+      return;
+    }
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${key}&lang=pt_br&units=metric`;
+    const urlForecast = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${key}&lang=pt_br&units=metric`;
 
     try {
       const response = await axios.get<WeatherData>(url);
