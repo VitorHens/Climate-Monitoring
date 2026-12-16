@@ -7,7 +7,7 @@ const LocalidadeSchema = new mongoose.Schema(
     pais: { type: String },
     usuario: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User ",
+      ref: "User",
       required: true,
     },
     alertas: [{ type: mongoose.Schema.Types.ObjectId, ref: "Alerta" }],
