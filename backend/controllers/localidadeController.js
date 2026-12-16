@@ -2,12 +2,19 @@ import Localidade from "../models/Localidade.js";
 import User from "../models/User.js";
 
 export const createLocalidade = async (req, res) => {
-  const { nome, estado, pais, usuario } = req.body;
+  const { nome: entrada, estado, pais, usuario } = req.body ?? {};
+  const nome = typeof entrada === "string" ? entrada.trim() : "";
+  if (!nome || !usuario) {
+    return res.status(400).json({ message: "Informe a localidade e o usuário." });
+  }
   try {
+    if (!(await User.exists({ _id: usuario }))) {
+      return res.status(404).json({ message: "Usuário não encontrado." });
+    }
     const existingLocalidade = await Localidade.findOne({
-      nome: new RegExp(`^${nome}$`, "i"),
+      nome,
       usuario,
-    });
+    }).collation({ locale: "pt", strength: 2 });
     if (existingLocalidade) {
       return res.status(409).json({
         message: "Localidade já adicionada por este usuário.",
