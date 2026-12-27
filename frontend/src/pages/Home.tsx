@@ -73,9 +73,11 @@ function Home() {
       }
     }
     fetchCityAlerts();
+  }, [selectedCityId, API_BASE_URL]);
 
+  useEffect(() => {
     getAllCities();
-  }, [selectedCityId, getAllCities]);
+  }, [getAllCities]);
 
   const handleFocusBusca = () => {
     console.log("busca");
